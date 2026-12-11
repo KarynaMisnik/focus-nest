@@ -1,0 +1,6 @@
+.environment {
+  position: absolute;
+  inset: 0;
+  background-color: #e8e4df;
+  z-index: 0;
+}
