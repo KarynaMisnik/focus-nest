@@ -1,0 +1,14 @@
+.toolbar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+
+  display: flex;
+  gap: 8px;
+}
+
+.toolbar button {
+  padding: 8px 16px;
+  cursor: pointer;
+}
