@@ -1,9 +1,7 @@
+import Workspace from "./components/workspace/Workspace";
+
 function App() {
-  return (
-    <main>
-      <h1>FocusNest</h1>
-    </main>
-  );
+  return <Workspace />;
 }
 
 export default App;
