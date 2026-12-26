@@ -1,9 +1,15 @@
 import "./Toolbar.css";
 
-export default function Toolbar() {
+type ToolbarProps = {
+  onWidgetsClick?: () => void;
+};
+
+export default function Toolbar({ onWidgetsClick }: ToolbarProps) {
   return (
     <nav className="toolbar" aria-label="Workspace controls">
-      <button type="button">Widgets</button>
+      <button type="button" onClick={onWidgetsClick}>
+        Widgets
+      </button>
       <button type="button">Environment</button>
     </nav>
   );
