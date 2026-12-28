@@ -12,3 +12,15 @@
   padding: 8px 16px;
   cursor: pointer;
 }
+
+.widget-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+  background-color: white;
+  border-radius: 6px;
+}
