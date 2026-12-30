@@ -4,11 +4,10 @@ import { widgetRegistry } from "../../widgets/widgetRegistry";
 import type { WidgetType } from "../../types/widget";
 
 type ToolbarProps = {
-  onWidgetsClick?: () => void;
   onAddWidget?: (type: WidgetType) => void;
 };
 
-export default function Toolbar({ onWidgetsClick, onAddWidget }: ToolbarProps) {
+export default function Toolbar({ onAddWidget }: ToolbarProps) {
   const [isWidgetMenuOpen, setIsWidgetMenuOpen] = useState(false);
 
   return (
@@ -17,7 +16,6 @@ export default function Toolbar({ onWidgetsClick, onAddWidget }: ToolbarProps) {
         type="button"
         onClick={() => {
           setIsWidgetMenuOpen((previous) => !previous);
-          onWidgetsClick?.();
         }}
       >
         Widgets

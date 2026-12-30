@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Toolbar from "./Toolbar";
@@ -18,13 +18,25 @@ describe("Toolbar", () => {
       screen.getByRole("button", { name: /^Environment$/i }),
     ).toBeInTheDocument();
   });
-  it("calls onWidgetsClick when the Widgets butto is clicked", async () => {
+  it("opens and closes the widget menu", async () => {
+    // Arrange
     const user = userEvent.setup();
-    const onWidgetsClick = vi.fn();
+    render(<Toolbar />);
 
-    render(<Toolbar onWidgetsClick={onWidgetsClick} />);
-
+    // Act
     await user.click(screen.getByRole("button", { name: "Widgets" }));
-    expect(onWidgetsClick).toHaveBeenCalledTimes(1);
+
+    // Assert
+    expect(
+      screen.getByRole("button", { name: "To-Do List" }),
+    ).toBeInTheDocument();
+
+    // Act
+    await user.click(screen.getByRole("button", { name: "Widgets" }));
+
+    // Assert
+    expect(
+      screen.queryByRole("button", { name: "To-Do List" }),
+    ).not.toBeInTheDocument();
   });
 });
